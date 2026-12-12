@@ -1,0 +1,5 @@
+[
+ {"id": "A", "kind": "document", "title": "Membership card process"},
+ {"id": "B", "kind": "document", "title": "Loans process"},
+ {"id": "C", "kind": "document", "title": "Payments process"}
+]

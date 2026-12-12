@@ -1,0 +1,537 @@
+{
+ "object": "loan",
+ "confidentiality": "public",
+ "name": "Loan",
+ "definition": "A book a member has borrowed and must bring back.",
+ "synonyms": [
+  "borrowing"
+ ],
+ "examples": [
+  "A print book due in four days, renewed once",
+  "An e-book that ends by itself in 14 days"
+ ],
+ "types": [
+  {
+   "id": "print",
+   "name": "Print book",
+   "source": [
+    "B§1"
+   ]
+  },
+  {
+   "id": "ebook",
+   "name": "E-book",
+   "source": [
+    "B§6"
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "id": "member",
+   "name": "Member",
+   "user": true
+  },
+  {
+   "id": "library",
+   "name": "Library"
+  },
+  {
+   "id": "time",
+   "name": "Time"
+  }
+ ],
+ "attributes": [
+  {
+   "id": "due",
+   "name": "Due date",
+   "show": [
+    "card",
+    "detail"
+   ],
+   "source": [
+    "B§3"
+   ]
+  },
+  {
+   "id": "renewals",
+   "name": "Renewals used (of 2)",
+   "show": [
+    "detail"
+   ],
+   "source": [
+    "B§3"
+   ]
+  }
+ ],
+ "parts": [],
+ "relationships": [],
+ "states": [
+  {
+   "id": "reserved",
+   "of": "loan",
+   "phase": "apply",
+   "name": "Reserved",
+   "types": [
+    "print"
+   ],
+   "source": [
+    "B§1"
+   ]
+  },
+  {
+   "id": "ready",
+   "of": "loan",
+   "phase": "apply",
+   "name": "Ready at the pickup branch",
+   "types": [
+    "print"
+   ],
+   "source": [
+    "B§2"
+   ]
+  },
+  {
+   "id": "lapsed",
+   "of": "loan",
+   "phase": "end",
+   "name": "Reservation expired",
+   "final": true,
+   "types": [
+    "print"
+   ],
+   "source": [
+    "B§2"
+   ]
+  },
+  {
+   "id": "on-loan",
+   "of": "loan",
+   "phase": "use",
+   "name": "On loan",
+   "source": [
+    "B§3"
+   ]
+  },
+  {
+   "id": "overdue",
+   "of": "loan",
+   "phase": "use",
+   "name": "Overdue",
+   "types": [
+    "print"
+   ],
+   "source": [
+    "B§4"
+   ]
+  },
+  {
+   "id": "returned",
+   "of": "loan",
+   "phase": "end",
+   "name": "Returned",
+   "final": true,
+   "source": [
+    "B§5",
+    "B§6"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "reserve",
+   "of": "loan",
+   "name": "Reserve",
+   "from": [],
+   "to": "reserved",
+   "by": [
+    "member"
+   ],
+   "types": [
+    "print"
+   ],
+   "today": [
+    {
+     "kind": "screen",
+     "where": "Loans › Search › Reserve"
+    },
+    {
+     "kind": "call",
+     "service": "catalog-service.reserve"
+    }
+   ],
+   "source": [
+    "B§1"
+   ],
+   "examples": [
+    {
+     "by": "member",
+     "then": "reserved"
+    }
+   ]
+  },
+  {
+   "id": "hold",
+   "of": "loan",
+   "name": "Hold at the pickup branch",
+   "from": [
+    "reserved"
+   ],
+   "to": "ready",
+   "by": [
+    "library"
+   ],
+   "types": [
+    "print"
+   ],
+   "tells": {
+    "id": "loan-hold",
+    "text": "Your book is ready: collect it within three days."
+   },
+   "source": [
+    "B§2"
+   ],
+   "examples": [
+    {
+     "given": "reserved",
+     "by": "library",
+     "then": "ready"
+    }
+   ]
+  },
+  {
+   "id": "lapse",
+   "of": "loan",
+   "name": "Let the reservation expire",
+   "from": [
+    "ready"
+   ],
+   "to": "lapsed",
+   "by": [
+    "time"
+   ],
+   "types": [
+    "print"
+   ],
+   "tells": {
+    "id": "loan-lapse",
+    "text": "Your reservation expired: it was not collected in three days."
+   },
+   "source": [
+    "B§2"
+   ],
+   "examples": [
+    {
+     "given": "ready",
+     "by": "time",
+     "then": "lapsed"
+    }
+   ]
+  },
+  {
+   "id": "collect",
+   "of": "loan",
+   "name": "Collect",
+   "from": [
+    "ready"
+   ],
+   "to": "on-loan",
+   "by": [
+    "member",
+    "library"
+   ],
+   "types": [
+    "print"
+   ],
+   "source": [
+    "B§1"
+   ],
+   "examples": [
+    {
+     "given": "ready",
+     "by": "member",
+     "then": "on-loan"
+    }
+   ]
+  },
+  {
+   "id": "borrow",
+   "of": "loan",
+   "name": "Borrow",
+   "from": [],
+   "to": "on-loan",
+   "by": [
+    "member"
+   ],
+   "today": [
+    {
+     "kind": "counter",
+     "where": "the branch kiosk"
+    }
+   ],
+   "source": [
+    "B§1",
+    "B§6"
+   ],
+   "examples": [
+    {
+     "by": "member",
+     "then": "on-loan"
+    }
+   ]
+  },
+  {
+   "id": "remind",
+   "of": "loan",
+   "name": "Remind before the due date",
+   "from": [
+    "on-loan"
+   ],
+   "to": "on-loan",
+   "by": [
+    "time"
+   ],
+   "types": [
+    "print"
+   ],
+   "tells": {
+    "id": "loan-remind",
+    "text": "Your book is due in two days."
+   },
+   "source": [
+    "B§4"
+   ],
+   "examples": [
+    {
+     "given": "on-loan",
+     "by": "time",
+     "then": "on-loan"
+    }
+   ]
+  },
+  {
+   "id": "renew",
+   "of": "loan",
+   "name": "Renew",
+   "from": [
+    "on-loan"
+   ],
+   "to": "on-loan",
+   "by": [
+    "member"
+   ],
+   "types": [
+    "print"
+   ],
+   "today": [
+    {
+     "kind": "screen",
+     "where": "Loans › My loans › Renew"
+    },
+    {
+     "kind": "call",
+     "service": "loans-service.renew",
+     "answers": [
+      {
+       "id": "ok",
+       "refusal": false
+      },
+      {
+       "id": "reserved-by-other",
+       "refusal": true,
+       "ends": "the loan page, saying someone else is waiting for the book"
+      },
+      {
+       "id": "max-renewals",
+       "refusal": true,
+       "ends": "the loan page, saying it was renewed twice already"
+      }
+     ]
+    }
+   ],
+   "source": [
+    "B§3"
+   ],
+   "examples": [
+    {
+     "given": "on-loan",
+     "by": "member",
+     "then": "on-loan",
+     "answers": [
+      "ok"
+     ]
+    },
+    {
+     "given": "on-loan",
+     "by": "member",
+     "answers": [
+      "reserved-by-other"
+     ],
+     "then": "on-loan"
+    },
+    {
+     "given": "on-loan",
+     "by": "member",
+     "answers": [
+      "max-renewals"
+     ],
+     "then": "on-loan"
+    }
+   ],
+   "changes": [
+    "due",
+    "renewals"
+   ]
+  },
+  {
+   "id": "fall-overdue",
+   "of": "loan",
+   "name": "Fall overdue",
+   "from": [
+    "on-loan"
+   ],
+   "to": "overdue",
+   "by": [
+    "time"
+   ],
+   "types": [
+    "print"
+   ],
+   "tells": {
+    "id": "loan-fall-overdue",
+    "text": "Your book is overdue: a fine of 0.20 € a day is being added."
+   },
+   "source": [
+    "B§4"
+   ],
+   "examples": [
+    {
+     "given": "on-loan",
+     "by": "time",
+     "then": "overdue"
+    }
+   ]
+  },
+  {
+   "id": "return",
+   "of": "loan",
+   "name": "Return",
+   "from": [
+    "on-loan",
+    "overdue"
+   ],
+   "to": "returned",
+   "by": [
+    "member",
+    "library"
+   ],
+   "types": [
+    "print"
+   ],
+   "today": [
+    {
+     "kind": "counter",
+     "where": "any branch: scanned"
+    }
+   ],
+   "source": [
+    "B§5"
+   ],
+   "examples": [
+    {
+     "given": "on-loan",
+     "by": "member",
+     "then": "returned"
+    }
+   ]
+  },
+  {
+   "id": "end-ebook",
+   "of": "loan",
+   "name": "End the e-book loan",
+   "from": [
+    "on-loan"
+   ],
+   "to": "returned",
+   "by": [
+    "time"
+   ],
+   "types": [
+    "ebook"
+   ],
+   "tells": {
+    "id": "loan-end-ebook",
+    "text": "Your e-book loan has ended."
+   },
+   "source": [
+    "B§6"
+   ],
+   "examples": [
+    {
+     "given": "on-loan",
+     "by": "time",
+     "then": "returned"
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "two-renewals",
+   "name": "A loan renews at most twice, and not when someone else has reserved the book.",
+   "source": [
+    "B§3"
+   ]
+  },
+  {
+   "id": "digital-ebooks",
+   "name": "Digital-only members borrow e-books only.",
+   "source": [
+    "B§6"
+   ]
+  }
+ ],
+ "views": [
+  {
+   "where": "hub",
+   "section": "mine",
+   "shows": [
+    "due"
+   ]
+  },
+  {
+   "where": "hub",
+   "section": "in-progress",
+   "shows": [
+    "state"
+   ],
+   "when": "reserved or ready"
+  }
+ ],
+ "checklist": {
+  "parallel": "none",
+  "children": "none",
+  "outlives": "An overdue loan's fine moves to the card's fines balance and outlives the loan.",
+  "cycles": "Renewing twice.",
+  "deadlines": "21 days; reminder two days before; reservation held three days; e-books end after 14 days.",
+  "others-move": "The library holds and scans; time reminds, fines and ends e-book loans.",
+  "terms-change": "none",
+  "offer-first": "none",
+  "depends-on": "Renewing depends on no one else having reserved the book."
+ },
+ "questions": [
+  {
+   "id": "ebook-how",
+   "text": "How are e-books borrowed in the app?",
+   "to": "library",
+   "status": "open",
+   "answer": null,
+   "source": [
+    "B§6"
+   ],
+   "blocks": [
+    "borrow"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,820 @@
+{
+ "object": "card",
+ "confidentiality": "public",
+ "name": "Library card",
+ "definition": "What lets a person borrow from the library; a member holds one at a time.",
+ "synonyms": [
+  "membership",
+  "membership card"
+ ],
+ "examples": [
+  "A Student card posted to a dorm, not yet activated",
+  "A Standard card frozen while its owner is abroad"
+ ],
+ "types": [
+  {
+   "id": "standard",
+   "name": "Standard",
+   "product": "standard-card",
+   "source": [
+    "A§1"
+   ]
+  },
+  {
+   "id": "student",
+   "name": "Student",
+   "parent": "standard",
+   "product": "student-card",
+   "source": [
+    "A§1"
+   ]
+  },
+  {
+   "id": "digital",
+   "name": "Digital-only",
+   "product": "digital-card",
+   "source": [
+    "A§1"
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "id": "member",
+   "name": "Member",
+   "user": true
+  },
+  {
+   "id": "library",
+   "name": "Library"
+  },
+  {
+   "id": "post",
+   "name": "Post"
+  },
+  {
+   "id": "time",
+   "name": "Time"
+  },
+  {
+   "id": "system",
+   "name": "System"
+  }
+ ],
+ "attributes": [
+  {
+   "id": "number",
+   "name": "Card number (barcode)",
+   "show": [
+    "card",
+    "detail"
+   ],
+   "types": [
+    "standard",
+    "student"
+   ],
+   "source": [
+    "A§3"
+   ]
+  },
+  {
+   "id": "home-branch",
+   "name": "Home branch",
+   "show": [
+    "detail"
+   ],
+   "source": [
+    "A§2"
+   ]
+  },
+  {
+   "id": "expires",
+   "name": "Expires on",
+   "show": [
+    "card",
+    "detail"
+   ],
+   "source": [
+    "A§5"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "balance",
+   "name": "Fines balance",
+   "outlives": true,
+   "source": [
+    "A§6",
+    "A§7"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "to": "loan",
+   "many": "n",
+   "why": "A member borrows on the card.",
+   "source": [
+    "B§1"
+   ]
+  }
+ ],
+ "states": [
+  {
+   "id": "applied",
+   "of": "card",
+   "phase": "apply",
+   "name": "Applied",
+   "source": [
+    "A§2"
+   ]
+  },
+  {
+   "id": "declined",
+   "of": "card",
+   "phase": "end",
+   "name": "Declined",
+   "final": true,
+   "source": [
+    "A§2"
+   ]
+  },
+  {
+   "id": "posted",
+   "of": "card",
+   "phase": "apply",
+   "name": "Posted",
+   "types": [
+    "standard",
+    "student"
+   ],
+   "source": [
+    "A§3"
+   ]
+  },
+  {
+   "id": "active",
+   "of": "card",
+   "phase": "use",
+   "name": "Active",
+   "source": [
+    "A§3"
+   ]
+  },
+  {
+   "id": "frozen",
+   "of": "card",
+   "phase": "use",
+   "name": "Frozen",
+   "source": [
+    "A§4"
+   ]
+  },
+  {
+   "id": "cancelled",
+   "of": "card",
+   "phase": "end",
+   "name": "Cancelled (lost)",
+   "final": true,
+   "source": [
+    "A§4"
+   ]
+  },
+  {
+   "id": "expired",
+   "of": "card",
+   "phase": "end",
+   "name": "Expired",
+   "final": true,
+   "source": [
+    "A§5"
+   ]
+  },
+  {
+   "id": "closed",
+   "of": "card",
+   "phase": "end",
+   "name": "Closed",
+   "final": true,
+   "source": [
+    "A§6"
+   ]
+  },
+  {
+   "id": "clear",
+   "of": "balance",
+   "phase": "use",
+   "name": "Nothing owed",
+   "source": [
+    "B§4"
+   ]
+  },
+  {
+   "id": "owing",
+   "of": "balance",
+   "phase": "use",
+   "name": "Owing",
+   "source": [
+    "B§4"
+   ]
+  },
+  {
+   "id": "blocking",
+   "of": "balance",
+   "phase": "use",
+   "name": "Owing over 20 €: card blocked",
+   "source": [
+    "A§7"
+   ]
+  },
+  {
+   "id": "settled",
+   "of": "balance",
+   "phase": "end",
+   "name": "Settled after closing",
+   "final": true,
+   "source": [
+    "A§6"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "join",
+   "of": "card",
+   "name": "Join",
+   "from": [],
+   "to": "applied",
+   "by": [
+    "member"
+   ],
+   "today": [
+    {
+     "kind": "screen",
+     "where": "the app's joining form"
+    },
+    {
+     "kind": "counter",
+     "where": "any branch"
+    }
+   ],
+   "kind": "as-is",
+   "source": [
+    "A§1",
+    "A§2"
+   ],
+   "examples": [
+    {
+     "by": "member",
+     "then": "applied"
+    }
+   ]
+  },
+  {
+   "id": "decline",
+   "of": "card",
+   "name": "Decline the application",
+   "from": [
+    "applied"
+   ],
+   "to": "declined",
+   "by": [
+    "system"
+   ],
+   "tells": {
+    "id": "card-decline",
+    "text": "We could not confirm your ID number with the city registry."
+   },
+   "source": [
+    "A§2"
+   ],
+   "examples": [
+    {
+     "given": "applied",
+     "by": "system",
+     "then": "declined"
+    }
+   ]
+  },
+  {
+   "id": "post-card",
+   "of": "card",
+   "name": "Print and post the card",
+   "from": [
+    "applied"
+   ],
+   "to": "posted",
+   "by": [
+    "library",
+    "post"
+   ],
+   "types": [
+    "standard",
+    "student"
+   ],
+   "tells": {
+    "id": "card-post-card",
+    "text": "Your card is on its way; activate it when it arrives."
+   },
+   "source": [
+    "A§3"
+   ],
+   "examples": [
+    {
+     "given": "applied",
+     "by": "library",
+     "then": "posted"
+    }
+   ]
+  },
+  {
+   "id": "start-digital",
+   "of": "card",
+   "name": "Open a digital-only membership",
+   "from": [
+    "applied"
+   ],
+   "to": "active",
+   "by": [
+    "system"
+   ],
+   "types": [
+    "digital"
+   ],
+   "tells": {
+    "id": "card-start-digital",
+    "text": "Your membership is ready: you can borrow e-books now."
+   },
+   "source": [
+    "A§1"
+   ],
+   "examples": [
+    {
+     "given": "applied",
+     "by": "system",
+     "then": "active"
+    }
+   ]
+  },
+  {
+   "id": "activate",
+   "of": "card",
+   "name": "Activate the card",
+   "from": [
+    "posted"
+   ],
+   "to": "active",
+   "by": [
+    "member"
+   ],
+   "today": [
+    {
+     "kind": "screen",
+     "where": "Account › My card › Activate card"
+    }
+   ],
+   "source": [
+    "A§3"
+   ],
+   "examples": [
+    {
+     "given": "posted",
+     "by": "member",
+     "then": "active"
+    }
+   ]
+  },
+  {
+   "id": "freeze",
+   "of": "card",
+   "name": "Freeze",
+   "from": [
+    "active"
+   ],
+   "to": "frozen",
+   "by": [
+    "member"
+   ],
+   "today": [
+    {
+     "kind": "screen",
+     "where": "Account › My card › Freeze"
+    }
+   ],
+   "source": [
+    "A§4"
+   ],
+   "examples": [
+    {
+     "given": "active",
+     "by": "member",
+     "then": "frozen"
+    }
+   ]
+  },
+  {
+   "id": "unfreeze",
+   "of": "card",
+   "name": "Unfreeze",
+   "from": [
+    "frozen"
+   ],
+   "to": "active",
+   "by": [
+    "member"
+   ],
+   "source": [
+    "A§4"
+   ],
+   "examples": [
+    {
+     "given": "frozen",
+     "by": "member",
+     "then": "active"
+    }
+   ]
+  },
+  {
+   "id": "report-lost",
+   "of": "card",
+   "name": "Report lost",
+   "from": [
+    "active",
+    "frozen"
+   ],
+   "to": "cancelled",
+   "by": [
+    "member"
+   ],
+   "today": [
+    {
+     "kind": "screen",
+     "where": "Account › My card › Report lost"
+    }
+   ],
+   "source": [
+    "A§4"
+   ],
+   "examples": [
+    {
+     "given": "active",
+     "by": "member",
+     "then": "cancelled"
+    }
+   ]
+  },
+  {
+   "id": "offer-renewal",
+   "of": "card",
+   "name": "Offer renewal",
+   "from": [
+    "active"
+   ],
+   "to": "active",
+   "by": [
+    "time"
+   ],
+   "tells": {
+    "id": "card-offer-renewal",
+    "text": "Your card expires in 30 days: renew it to keep borrowing."
+   },
+   "source": [
+    "A§5"
+   ],
+   "examples": [
+    {
+     "given": "active",
+     "by": "time",
+     "then": "active"
+    }
+   ]
+  },
+  {
+   "id": "renew",
+   "of": "card",
+   "name": "Renew",
+   "from": [
+    "active"
+   ],
+   "to": "posted",
+   "by": [
+    "member"
+   ],
+   "types": [
+    "standard",
+    "student"
+   ],
+   "source": [
+    "A§5"
+   ],
+   "examples": [
+    {
+     "given": "active",
+     "by": "member",
+     "then": "posted"
+    }
+   ]
+  },
+  {
+   "id": "expire",
+   "of": "card",
+   "name": "Expire",
+   "from": [
+    "active",
+    "frozen"
+   ],
+   "to": "expired",
+   "by": [
+    "time"
+   ],
+   "tells": {
+    "id": "card-expire",
+    "text": "Your card has expired."
+   },
+   "source": [
+    "A§5"
+   ],
+   "examples": [
+    {
+     "given": "active",
+     "by": "time",
+     "then": "expired"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "of": "card",
+   "name": "Close the membership",
+   "from": [
+    "active",
+    "frozen"
+   ],
+   "to": "closed",
+   "by": [
+    "member"
+   ],
+   "source": [
+    "A§6"
+   ],
+   "examples": [
+    {
+     "given": "active",
+     "by": "member",
+     "then": "closed"
+    }
+   ]
+  },
+  {
+   "id": "fine",
+   "of": "balance",
+   "name": "Add an overdue fine",
+   "from": [
+    "clear",
+    "owing"
+   ],
+   "to": "owing",
+   "by": [
+    "time"
+   ],
+   "tells": {
+    "id": "card-fine",
+    "text": "A loan is overdue: 0.20 € a day is being added."
+   },
+   "source": [
+    "B§4"
+   ],
+   "examples": [
+    {
+     "given": "clear",
+     "by": "time",
+     "then": "owing"
+    }
+   ]
+  },
+  {
+   "id": "block",
+   "of": "balance",
+   "name": "Block the card for fines",
+   "from": [
+    "owing"
+   ],
+   "to": "blocking",
+   "by": [
+    "system"
+   ],
+   "tells": {
+    "id": "card-block",
+    "text": "Your card is blocked until your fines are paid."
+   },
+   "source": [
+    "A§7"
+   ],
+   "examples": [
+    {
+     "given": "owing",
+     "by": "system",
+     "then": "blocking"
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "of": "balance",
+   "name": "Pay fines",
+   "from": [
+    "owing",
+    "blocking"
+   ],
+   "to": "clear",
+   "by": [
+    "member"
+   ],
+   "today": [
+    {
+     "kind": "screen",
+     "where": "Account › Payments › Pay fines"
+    },
+    {
+     "kind": "call",
+     "service": "payments-service.charge",
+     "answers": [
+      {
+       "id": "ok",
+       "refusal": false
+      },
+      {
+       "id": "payment declined",
+       "refusal": true,
+       "ends": "the payment screen, saying the card was declined"
+      }
+     ]
+    }
+   ],
+   "source": [
+    "C§1"
+   ],
+   "examples": [
+    {
+     "given": "owing",
+     "by": "member",
+     "then": "clear",
+     "answers": [
+      "ok"
+     ]
+    },
+    {
+     "given": "owing",
+     "by": "member",
+     "answers": [
+      "payment declined"
+     ],
+     "then": "owing"
+    }
+   ]
+  },
+  {
+   "id": "settle-at-branch",
+   "of": "balance",
+   "name": "Pay at a branch after closing",
+   "from": [
+    "owing",
+    "blocking"
+   ],
+   "to": "settled",
+   "by": [
+    "member",
+    "library"
+   ],
+   "today": [
+    {
+     "kind": "counter",
+     "where": "any branch"
+    }
+   ],
+   "source": [
+    "A§6"
+   ],
+   "examples": [
+    {
+     "given": "owing",
+     "by": "member",
+     "then": "settled"
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "student-email",
+   "name": "A Student card needs its school email confirmed by a link.",
+   "types": [
+    "student"
+   ],
+   "source": [
+    "A§2"
+   ]
+  },
+  {
+   "id": "close-needs-no-loans",
+   "name": "The membership closes only when no loans are open.",
+   "source": [
+    "A§6"
+   ]
+  },
+  {
+   "id": "block-over-20",
+   "name": "Unpaid fines over 20 € block the card until paid.",
+   "source": [
+    "A§7"
+   ]
+  }
+ ],
+ "views": [
+  {
+   "where": "hub",
+   "section": "mine",
+   "shows": [
+    "number",
+    "expires"
+   ]
+  },
+  {
+   "where": "hub",
+   "section": "for-you",
+   "shows": [
+    "expires"
+   ],
+   "when": "the renewal offer is out"
+  },
+  {
+   "where": "notification",
+   "from": [
+    "decline",
+    "post-card",
+    "offer-renewal",
+    "expire",
+    "block",
+    "fine"
+   ]
+  }
+ ],
+ "checklist": {
+  "parallel": "Frozen and blocked can hold at once: the block belongs to the fines balance, a part.",
+  "children": "The fines balance has its own life.",
+  "outlives": "The fines balance outlives a closed membership and is then paid at a branch (A§6).",
+  "cycles": "Renewal posts a new card every three years.",
+  "deadlines": "Expiry after three years; renewal offer 30 days before.",
+  "others-move": "The system declines and blocks; time expires and fines; the library and the post send the card.",
+  "terms-change": "none",
+  "offer-first": "The renewal offer comes before the member asks.",
+  "depends-on": "Closing needs no open loans (loan)."
+ },
+ "questions": [
+  {
+   "id": "frozen-reservations",
+   "text": "What happens to a reservation while the card is frozen or blocked?",
+   "to": "library",
+   "status": "open",
+   "answer": null,
+   "source": [
+    "A§4",
+    "B§2"
+   ]
+  },
+  {
+   "id": "student-lapse",
+   "text": "What happens to a Student card when the school email is no longer valid?",
+   "to": "library",
+   "status": "open",
+   "answer": null,
+   "source": [
+    "A§1"
+   ]
+  },
+  {
+   "id": "where-renew",
+   "text": "Where does a member renew, and is a renewed card activated like the first?",
+   "to": "library",
+   "status": "open",
+   "answer": null,
+   "source": [
+    "A§5"
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "student-is-standard",
+   "text": "A§1 lists Student beside Standard as its own card, while A§2 adds only a school-email check to joining: is a Student card a Standard card with a check, or its own product?",
+   "source": [
+    "A§1",
+    "A§2"
+   ],
+   "about": [
+    "join"
+   ]
+  }
+ ]
+}
