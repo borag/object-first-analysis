@@ -188,7 +188,7 @@ def check(models, shared_sources=()):
                     if ans not in known_answers:
                         err("example-bad-answer", f"{ep}.answers", f"'{ans}' is no answer of this move's services")
                 refused = any(r for aid, r, _ in marked if aid in ex.get("answers", []))
-                expected = given if refused else a.get("to")
+                expected = (given if a.get("from") else None) if refused else a.get("to")
                 if ex.get("then") != expected:
                     err("example-bad-then", f"{ep}.then", f"ends in '{ex.get('then')}', but the move leads to '{expected}'"
                                                           + (" (refused, so it stays)" if refused else ""))
@@ -214,7 +214,10 @@ def check(models, shared_sources=()):
                 warn("unreachable", f"states[{index[sid]}]", f"'{sid}': no move leads here from where the object begins")
             if not leave and not s.get("final"):
                 warn("dead-end", f"states[{index[sid]}]", f"'{sid}': no move leaves it and it is not final")
+        outliving = {x["id"] for x in m.get("parts", []) if x.get("outlives")}
         for owner in sorted(owners):
+            if owner != o and owner not in outliving:
+                continue  # a part that ends with its object needs no final state of its own
             mine = [s for s in states.values() if s.get("of", o) == owner]
             if mine and not any(s.get("final") for s in mine):
                 warn("no-final", "states", f"'{owner}' has no final state")
@@ -227,7 +230,16 @@ def check(models, shared_sources=()):
                 warn("type-unreachable", f"types[{i}]", f"type '{t['id']}' never reaches '{sid}'")
 
         # relationships, rules, questions, contradictions
+        for i, a in enumerate(actions):
+            for j, ref in enumerate(a.get("triggers", [])):
+                target_obj, _, target_move = str(ref).partition("/")
+                target = next((x for x in models if x.get("object") == target_obj), None)
+                if not target or target_move not in {y.get("id") for y in target.get("actions", [])}:
+                    err("unknown-reference", f"actions[{i}].triggers[{j}]", f"'{ref}' is no <object>/<action> here")
         for i, r in enumerate(m.get("relationships", [])):
+            other = next((x for x in models if x.get("object") == r.get("to")), None)
+            if other and any(y.get("to") == o for y in other.get("relationships", [])) and o > r.get("to", ""):
+                warn("relationship-twice", f"relationships[{i}]", f"'{o}' and '{r.get('to')}' both declare it: declare it once")
             if r.get("to") not in known and r.get("to") not in parts:
                 err("unknown-object", f"relationships[{i}].to", f"'{r.get('to')}' is no object here")
             if r.get("many") not in ("1", "n"):
@@ -243,6 +255,9 @@ def check(models, shared_sources=()):
                 err("bad-status", f"questions[{i}].status", f"'{q.get('status')}' is not one of {', '.join(STATUS)}")
             if q.get("status") == "open" and q.get("answer"):
                 err("answered-but-open", f"questions[{i}]", "has an answer but is still open")
+            for j, s in enumerate(q.get("settles", [])):
+                if s not in {c.get("id") for c in m.get("contradictions", [])}:
+                    err("unknown-reference", f"questions[{i}].settles[{j}]", f"'{s}' is no contradiction")
             for j, b in enumerate(q.get("blocks", [])):
                 if b not in moves:
                     err("unknown-reference", f"questions[{i}].blocks[{j}]", f"'{b}' is no action")
@@ -356,6 +371,34 @@ def selftest():
     for change, rule, path in warnings:
         found = broken(change)
         assert has(found, rule, path), (rule, path, found)
+    # a part that ends with its object needs no final state of its own; one that outlives it does
+    def with_part(m, outlives):
+        m["parts"] = [{"id": "check", "name": "Check", "outlives": outlives}]
+        m["states"].append({"id": "checking", "of": "check", "phase": "use", "name": "Checking", "source": ["A§1"]})
+    assert not has(broken(lambda m: with_part(m, False)), "no-final")
+    assert has(broken(lambda m: with_part(m, True)), "no-final")
+    # a refused create move ends nowhere: its example says so with then null
+    def refused_create(m):
+        a = m["actions"][0]
+        a["today"] = [{"kind": "call", "service": "cards.join", "answers": [{"id": "ok", "refusal": False},
+                       {"id": "no-id", "refusal": True, "ends": "the form, asking for an ID"}]}]
+        a["examples"] = [{"by": "member", "answers": ["ok"], "then": "posted"},
+                         {"by": "member", "answers": ["no-id"], "then": None}]
+    assert not broken(refused_create), broken(refused_create)
+    # moves on other objects, contradictions settled, relationships declared twice
+    loan = {"object": "loan", "name": "Loan", "definition": "A borrowed book.", "confidentiality": "public",
+            "sources": good["sources"], "relationships": [{"to": "card", "many": "1", "source": ["A§1"]}],
+            "roles": [{"id": "time", "name": "Time"}], "states": [], "actions": [], "checklist": good["checklist"]}
+    def triggers(target):
+        m = json.loads(json.dumps(good))
+        m["actions"][3]["triggers"] = [target]
+        m["relationships"] = [{"to": "loan", "many": "n", "source": ["A§1"]}]
+        return check([m, loan]).items
+    assert has(triggers("loan/close"), "unknown-reference", "actions[3].triggers[0]")
+    assert not has(triggers("card/activate"), "unknown-reference")
+    assert has(triggers("card/activate"), "relationship-twice"), "card→loan and loan→card are one relationship"
+    assert has(broken(lambda m: m["questions"].append({"id": "q", "text": "?", "to": "library", "status": "open",
+                                                       "settles": ["nope"]})), "unknown-reference", "questions[0].settles[0]")
     # a source's own numbering may follow its id; a move from elsewhere or from itself still leads in
     assert not broken(lambda m: m["states"][1].update({"source": ["A3", "B 12:40", "A", {"source": "B", "at": "3"}]}))
     assert not has(broken(lambda m: m["actions"][2].update({"from": ["posted", "active"]})), "unreachable")

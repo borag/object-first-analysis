@@ -21,6 +21,11 @@ def name(x):
     return next(iter(n.values()), "") if isinstance(n, dict) else n
 
 
+def mid(x):
+    """An id Mermaid accepts: no hyphens."""
+    return str(x).replace("-", "_")
+
+
 def applies(x, kind):
     return kind is None or not x.get("types") or kind in x["types"]
 
@@ -36,14 +41,14 @@ def states(model, kind=None, of=None):
         here = [s for s in mine if s.get("phase") == phase]
         if here:
             lines.append(f'    state "{phase.capitalize()}" as {phase}_phase {{')
-            lines += [f'        {s["id"]} : {name(s)}' for s in here]
+            lines += [f'        {mid(s["id"])} : {name(s)}' for s in here]
             lines.append("    }")
     for a in model.get("actions", []):
         if not applies(a, kind) or a.get("to") not in ids:
             continue
         sources = [f for f in a.get("from", []) if f in ids] or (["[*]"] if not a.get("from") else [])
-        lines += [f'    {f} --> {a["to"]} : {name(a)}' for f in sources]
-    lines += [f'    {s["id"]} --> [*]' for s in mine if s.get("final")]
+        lines += [f'    {mid(f)} --> {mid(a["to"])} : {name(a)}' for f in sources]
+    lines += [f'    {mid(s["id"])} --> [*]' for s in mine if s.get("final")]
     return "\n".join(lines)
 
 
@@ -51,9 +56,9 @@ def classes(models):
     """Every object and its parts as classes; parts by composition, relationships with their cardinality."""
     lines = ["classDiagram"]
     for m in models:
-        lines.append(f'    class {m["object"]}["{name(m)}"]')
+        lines.append(f'    class {mid(m["object"])}["{name(m)}"]')
         for p in m.get("parts", []):
-            lines += [f'    class {p["id"]}["{name(p)}"]', f'    {m["object"]} *-- {p["id"]}']
+            lines += [f'    class {mid(p["id"])}["{name(p)}"]', f'    {mid(m["object"])} *-- {mid(p["id"])}']
     drawn = set()
     for m in models:
         for r in m.get("relationships", []):
@@ -62,7 +67,7 @@ def classes(models):
                 continue
             drawn.add(pair)
             why = f' : {r["why"]}' if r.get("why") else ""
-            lines.append(f'    {m["object"]} "1" --> "{r.get("many", "n")}" {r["to"]}{why}')
+            lines.append(f'    {mid(m["object"])} "1" --> "{r.get("many", "n")}" {mid(r["to"])}{why}')
     return "\n".join(lines)
 
 
@@ -106,6 +111,10 @@ def selftest():
     assert "posted" not in d and "[*] --> active : Join online" in d, d
     c = classes([card, loan])
     assert c.startswith("classDiagram") and 'class card["Library card"]' in c, c
+    hy = dict(card, parts=[{"id": "fines-balance", "name": "Fines balance"}])
+    assert "class fines_balance[" in classes([hy]) and "card *-- fines_balance" in classes([hy]), "Mermaid ids without hyphens"
+    hs = dict(card, states=card["states"] + [{"id": "on-hold", "of": "card", "phase": "use", "name": "On hold"}])
+    assert "on_hold : On hold" in states(hs), "state ids without hyphens"
     assert 'card "1" --> "n" loan : A member borrows on the card.' in c, c
     assert 'card *-- balance' in c, "a part is drawn as composition"
     assert c.count("card") and c.count("--> \"n\" loan") == 1 and "loan \"1\" --> \"1\" card" not in c, \

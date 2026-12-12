@@ -74,7 +74,7 @@ An excerpt of `examples/library/card.json`:
   `system`.
 - `attributes`: what is known about it; `show` says where it appears (`card` in lists, `detail` on its page).
 - `parts`: children with a life of their own inside the object, beginning with it and ending with it unless
-  they `outlive` it. States and actions say what they belong to with `of`.
+  they `outlive` it (only a part that outlives its object needs a final state of its own). States and actions say what they belong to with `of`.
 - `relationships`: to other objects; `many` is `1` or `n` from this object's side. Declare each once.
 - `states`: in one `phase`: `discover` (before anything is held: offers), `apply`, `use`, `end`. Final states
   are in `end`, and every state in `end` is final; a move out of a final state is a cycle the checklist names.
@@ -88,8 +88,11 @@ An excerpt of `examples/library/card.json`:
     `counter`, `call` to a `service` with its `answers`, `manual`, `letter`… Each answer is an outcome
     (`"refusal": false`) or a refusal (`"refusal": true`) that says where it `ends`: a screen or a message.
   - `examples`: worked cases: `given` a state and `answers`, this role (`by`) makes the move, the object ends
-    in `then`. A refused case ends where it was given. One step that makes two moves (change a car: add the new,
+    in `then`. A refused case ends where it was given; a refused create move ends nowhere (`"then": null`). One
+    step that makes two moves (change a car: add the new,
     drop the old) is two actions with the same `today`.
+  - `triggers`: moves this move sets off on other objects, as `"<object>/<action>"` (a ticket falling
+    overdue triggers `permit/suspend`).
   - `kind`: `as-is`, `addition` to something that exists, or `new`.
 - `rules`: constraints in one sentence each; `about` names the states, actions or parts they constrain.
 - `views`: where the object appears: `hub` sections (`for-you`, `in-progress`, `mine`, `discover`), lists,
@@ -97,7 +100,8 @@ An excerpt of `examples/library/card.json`:
 - `checklist`: one answer per known break of a simple life. `"none"` means looked and found nothing; what is not
   known is a question, never an answer.
 - `questions`: what only the organisation can answer, `to` whom, `status` `open` → `answered` → `closed`;
-  `about` and `blocks` name what it touches and which actions must not be built while it is open.
+  `about` and `blocks` name what it touches and which actions must not be built while it is open; `settles`
+  names the contradictions its answer will settle. Block a move when building it would mean choosing an answer.
 - `contradictions`: where two sources disagree, citing both sides, until a question settles it.
 
 Every attribute, relationship, state, action, rule and contradiction cites a `source`: a listed source and
@@ -115,7 +119,7 @@ errors. The rule names are stable.
 | Level | Rules |
 |---|---|
 | error | `no-confidentiality`, `no-name`, `no-definition`, `no-id`, `bad-id`, `duplicate-id`, `unsourced-fact`, `unknown-source`, `bad-source-kind`, `unknown-type`, `bad-phase`, `unknown-owner`, `unknown-state`, `unknown-role`, `no-mover`, `unknown-attribute`, `unknown-object`, `bad-cardinality`, `unknown-reference`, `bad-status`, `answered-but-open`, `contradiction-one-side`, `checklist-unanswered`, `checklist-unknown`, `example-bad-given`, `example-bad-role`, `example-bad-answer`, `example-bad-then` |
-| warning | `silent-move`, `tells-without-id`, `answer-unmarked`, `refusal-goes-nowhere`, `no-examples`, `unreachable`, `dead-end`, `no-final`, `final-outside-end`, `end-not-final`, `type-never-ends`, `type-unreachable` |
+| warning | `relationship-twice`, `silent-move`, `tells-without-id`, `answer-unmarked`, `refusal-goes-nowhere`, `no-examples`, `unreachable`, `dead-end`, `no-final`, `final-outside-end`, `end-not-final`, `type-never-ends`, `type-unreachable` |
 
 Checks of form catch a badly made model. Only examples catch a wrong one, such as two cases swapped: write
 them from the sources, not from the model.

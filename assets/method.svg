@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1000 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="method-title method-desc" id="method-root">
+      <title id="method-title">One model, many views</title>
+      <desc id="method-desc">Sources of any kind are read into one model of objects, their lives by phase and every move with who makes it; today's screens and service calls hang on the moves as evidence, a checker loops fixes back into the model, and product pages, flows and diagrams are drawn from it.</desc>
+      <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #method-root { --color-paper:#f5f5f5; --color-ink:#2d3142; --color-muted:#4f5d75; --color-accent:#eb6c36; }
+      #method-root { font-family: 'Geist',system-ui,sans-serif; color: var(--color-ink); }
+      #method-root text { font-family:'Geist',system-ui,sans-serif; }</style>
+        <pattern id="method-method-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#2d3142" fill-opacity="0.10"/></pattern>
+        <marker id="method-method-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f5d75"/></marker>
+        <marker id="method-method-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#eb6c36"/></marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <rect width="100%" height="100%" fill="url(#method-method-dots)" opacity="0.55"/>
+
+      <!-- The model: one container around objects, lives and moves. -->
+      <rect x="208" y="112" width="528" height="140" rx="8" fill="#4f5d75" fill-opacity="0.035" stroke="#2d3142" stroke-opacity="0.16"/>
+      <text x="224" y="132" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" letter-spacing="0.14em">ONE MODEL · ONE JSON FILE PER OBJECT</text>
+      <text x="836" y="132" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" letter-spacing="0.14em">MANY VIEWS</text>
+
+      <!-- Connectors first, so boxes sit over them. -->
+      <line x1="168" y1="188" x2="224" y2="188" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#method-method-arrow)"/>
+      <line x1="352" y1="188" x2="408" y2="188" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#method-method-arrow)"/>
+      <line x1="536" y1="188" x2="592" y2="188" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#method-method-arrow)"/>
+      <line x1="720" y1="188" x2="836" y2="188" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#method-method-arrow-accent)"/>
+      <line x1="472" y1="224" x2="472" y2="300" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#method-method-arrow)"/>
+      <path d="M392 336 H296 Q288 336 288 328 V224" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#method-method-arrow)"/>
+      <line x1="660" y1="300" x2="660" y2="224" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#method-method-arrow)"/>
+
+      <!-- Label masks before nodes, clear of every stroke. -->
+      <g font-family="'Geist Mono',monospace" font-size="7" text-anchor="middle" letter-spacing="0.08em" fill="#4f5d75">
+        <rect x="756" y="164" width="44" height="12" rx="2" fill="#f5f5f5"/><text x="778" y="173" fill="#eb6c36">DRAW</text>
+        <rect x="480" y="268" width="44" height="12" rx="2" fill="#f5f5f5"/><text x="502" y="277">CHECK</text>
+        <rect x="300" y="268" width="68" height="12" rx="2" fill="#f5f5f5"/><text x="334" y="277">FIX AT PATH</text>
+        <rect x="668" y="268" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="696" y="277">EVIDENCE</text>
+      </g>
+
+      <!-- The rail: sources, objects, lives, moves, views. -->
+      <g font-family="'Geist',sans-serif" text-anchor="middle">
+        <g><rect x="40" y="152" width="128" height="72" rx="8" fill="#fff" stroke="#2d3142"/><text x="104" y="183" fill="#2d3142" font-size="12" font-weight="600">Sources</text><text x="104" y="201" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">any kind, each cited</text></g>
+        <g><rect x="224" y="152" width="128" height="72" rx="8" fill="#fff" stroke="#2d3142"/><text x="288" y="183" fill="#2d3142" font-size="12" font-weight="600">Objects</text><text x="288" y="201" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">types · parts · links</text></g>
+        <g><rect x="408" y="152" width="128" height="72" rx="8" fill="#eb6c36" fill-opacity="0.08" stroke="#eb6c36"/><text x="472" y="183" fill="#2d3142" font-size="12" font-weight="600">Lives</text><text x="472" y="201" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">states by phase</text></g>
+        <g><rect x="592" y="152" width="128" height="72" rx="8" fill="#fff" stroke="#2d3142"/><text x="656" y="183" fill="#2d3142" font-size="12" font-weight="600">Moves</text><text x="656" y="201" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">who · from→to · tells</text></g>
+        <g><rect x="836" y="152" width="140" height="72" rx="8" fill="#fff" stroke="#2d3142"/><text x="906" y="183" fill="#2d3142" font-size="12" font-weight="600">Views</text><text x="906" y="201" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">pages · flows · diagrams</text></g>
+      </g>
+
+      <!-- Below the model: the checker that loops back, and today's evidence. -->
+      <g text-anchor="middle">
+        <g><rect x="392" y="300" width="160" height="72" rx="8" fill="#fff" stroke="#2d3142"/><rect x="402" y="310" width="34" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45"/><text x="419" y="319" fill="#4f5d75" font-size="7" font-family="'Geist Mono',monospace">LOOP</text><text x="472" y="343" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif">Checker</text><text x="472" y="358" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">rule · path · examples</text></g>
+        <g><rect x="592" y="300" width="140" height="72" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-dasharray="5,4"/><rect x="602" y="310" width="52" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45"/><text x="628" y="319" fill="#4f5d75" font-size="7" font-family="'Geist Mono',monospace">TODAY</text><text x="662" y="343" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist',sans-serif">Screens · calls</text><text x="662" y="358" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">outcomes · refusals</text></g>
+      </g>
+
+      <!-- Legend strip. -->
+      <g font-family="'Geist Mono',monospace" font-size="7" letter-spacing="0.12em" fill="#4f5d75">
+        <line x1="40" y1="420" x2="68" y2="420" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#method-method-arrow)"/><text x="80" y="423">THE ORDER OF THE WORK</text>
+        <line x1="260" y1="420" x2="288" y2="420" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#method-method-arrow)"/><text x="300" y="423">EVIDENCE, NOT STRUCTURE</text>
+        <line x1="500" y1="420" x2="528" y2="420" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#method-method-arrow-accent)"/><text x="540" y="423">EVERYTHING READERS SEE IS DRAWN FROM THE MODEL</text>
+      </g>
+    </svg>

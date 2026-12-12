@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1000 612" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="card-life-title card-life-desc" id="library-card-life-root">
+      <title id="card-life-title">A library card's life</title>
+      <desc id="card-life-desc">The card moves from Applied and Posted to Active, can be frozen by the member, and ends Expired or Closed; its fines balance is a part with a life of its own that can block the card whatever the card's state and outlives it.</desc>
+      <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #library-card-life-root { --color-paper:#f5f5f5; --color-ink:#2d3142; --color-muted:#4f5d75; --color-accent:#eb6c36; }
+      #library-card-life-root { font-family: 'Geist',system-ui,sans-serif; color: var(--color-ink); }
+      #library-card-life-root text { font-family:'Geist',system-ui,sans-serif; }</style>
+        <pattern id="library-card-life-card-life-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#2d3142" fill-opacity="0.10"/></pattern>
+        <marker id="library-card-life-card-life-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f5d75"/></marker>
+        <marker id="library-card-life-card-life-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#eb6c36"/></marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <rect width="100%" height="100%" fill="url(#library-card-life-card-life-dots)" opacity="0.55"/>
+
+      <!-- Bands. -->
+      <rect x="24" y="24" width="952" height="116" rx="8" fill="#4f5d75" fill-opacity="0.035" stroke="#2d3142" stroke-opacity="0.12"/>
+      <rect x="24" y="280" width="952" height="112" rx="8" fill="#2d3142" fill-opacity="0.035" stroke="#2d3142" stroke-opacity="0.12"/>
+      <rect x="24" y="412" width="952" height="128" rx="8" fill="#eb6c36" fill-opacity="0.035" stroke="#eb6c36" stroke-opacity="0.30"/>
+      <g fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace" letter-spacing="0.14em">
+        <text x="40" y="44">SET ASIDE BY THE MEMBER</text>
+        <text x="40" y="172">THE CARD · PRIMARY PHASES</text>
+        <text x="40" y="300">ENDINGS</text>
+        <text x="40" y="432">A PART · THE FINES BALANCE · HOLDS AT THE SAME TIME AS THE CARD'S STATE · OUTLIVES THE CARD</text>
+      </g>
+
+      <!-- Transitions, drawn before states. Each label says the move and who makes it. -->
+      <line x1="46" y1="220" x2="84" y2="220" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#library-card-life-card-life-arrow)"/>
+      <line x1="234" y1="220" x2="314" y2="220" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#library-card-life-card-life-arrow)"/>
+      <line x1="464" y1="220" x2="544" y2="220" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#library-card-life-card-life-arrow)"/>
+      <line x1="594" y1="184" x2="594" y2="128" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#library-card-life-card-life-arrow)"/>
+      <line x1="644" y1="128" x2="644" y2="184" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#library-card-life-card-life-arrow)"/>
+      <line x1="619" y1="256" x2="619" y2="308" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#library-card-life-card-life-arrow)"/>
+      <path d="M694 220 H841 Q849 220 849 228 V308" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#library-card-life-card-life-arrow)"/>
+      <line x1="234" y1="484" x2="314" y2="484" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#library-card-life-card-life-arrow-accent)"/>
+      <line x1="464" y1="484" x2="774" y2="484" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#library-card-life-card-life-arrow)"/>
+
+      <g font-family="'Geist Mono',monospace" font-size="7" text-anchor="middle" letter-spacing="0.08em" fill="#4f5d75">
+        <rect x="52" y="198" width="28" height="12" rx="2" fill="#f5f5f5"/><text x="66" y="207">JOIN</text>
+        <rect x="239" y="198" width="70" height="12" rx="2" fill="#f5f5f5"/><text x="274" y="207">POST · LIBRARY</text>
+        <rect x="474" y="198" width="60" height="12" rx="2" fill="#f5f5f5"/><text x="504" y="207">ACTIVATE</text>
+        <rect x="544" y="150" width="42" height="12" rx="2" fill="#f5f5f5"/><text x="565" y="159">FREEZE</text>
+        <rect x="652" y="150" width="50" height="12" rx="2" fill="#f5f5f5"/><text x="677" y="159">UNFREEZE</text>
+        <rect x="627" y="276" width="70" height="12" rx="2" fill="#f5f5f5"/><text x="662" y="285">EXPIRE · TIME</text>
+        <rect x="857" y="256" width="76" height="12" rx="2" fill="#f5f5f5"/><text x="895" y="265">CLOSE · MEMBER</text>
+        <rect x="239" y="462" width="70" height="12" rx="2" fill="#f5f5f5" fill-opacity="1"/><text x="274" y="471" fill="#eb6c36">BLOCK · SYSTEM</text>
+        <rect x="583" y="462" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="619" y="471">PAY · MEMBER</text>
+      </g>
+
+      <circle cx="40" cy="220" r="6" fill="#2d3142"/>
+
+      <!-- The card. -->
+      <g font-family="'Geist',sans-serif" text-anchor="middle">
+        <g><rect x="84" y="184" width="150" height="72" rx="8" fill="#fff" stroke="#2d3142"/><rect x="94" y="194" width="36" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45"/><text x="112" y="203" fill="#4f5d75" font-size="7" font-family="'Geist Mono',monospace">APPLY</text><text x="159" y="227" fill="#2d3142" font-size="12" font-weight="600">Applied</text><text x="159" y="242" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">ID check under way</text></g>
+        <g><rect x="314" y="184" width="150" height="72" rx="8" fill="#fff" stroke="#2d3142"/><rect x="324" y="194" width="36" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45"/><text x="342" y="203" fill="#4f5d75" font-size="7" font-family="'Geist Mono',monospace">APPLY</text><text x="389" y="227" fill="#2d3142" font-size="12" font-weight="600">Posted</text><text x="389" y="242" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">on its way by post</text></g>
+        <g><rect x="544" y="184" width="150" height="72" rx="8" fill="#fff" stroke="#2d3142"/><rect x="554" y="194" width="28" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45"/><text x="568" y="203" fill="#4f5d75" font-size="7" font-family="'Geist Mono',monospace">USE</text><text x="619" y="227" fill="#2d3142" font-size="12" font-weight="600">Active</text><text x="619" y="242" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">the member borrows</text></g>
+        <g><rect x="544" y="56" width="150" height="72" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-dasharray="5,4"/><rect x="554" y="66" width="28" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45"/><text x="568" y="75" fill="#4f5d75" font-size="7" font-family="'Geist Mono',monospace">USE</text><text x="619" y="99" fill="#2d3142" font-size="12" font-weight="600">Frozen</text><text x="619" y="114" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">lost or set aside</text></g>
+        <g><rect x="544" y="308" width="150" height="72" rx="8" fill="#2d3142" fill-opacity="0.04" stroke="#4f5d75"/><rect x="554" y="318" width="28" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45"/><text x="568" y="327" fill="#4f5d75" font-size="7" font-family="'Geist Mono',monospace">END</text><text x="619" y="351" fill="#2d3142" font-size="12" font-weight="600">Expired</text><text x="619" y="366" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">after three years</text></g>
+        <g><rect x="774" y="308" width="150" height="72" rx="8" fill="#2d3142" fill-opacity="0.04" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="3,3"/><rect x="784" y="318" width="28" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45"/><text x="798" y="327" fill="#4f5d75" font-size="7" font-family="'Geist Mono',monospace">END</text><text x="849" y="351" fill="#2d3142" font-size="12" font-weight="600">Closed</text><text x="849" y="366" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">only with no open loans</text></g>
+      </g>
+
+      <!-- The part: the fines balance. -->
+      <g font-family="'Geist',sans-serif" text-anchor="middle">
+        <g><rect x="84" y="448" width="150" height="72" rx="8" fill="#fff" stroke="#2d3142"/><rect x="94" y="458" width="28" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45"/><text x="108" y="467" fill="#4f5d75" font-size="7" font-family="'Geist Mono',monospace">USE</text><text x="159" y="491" fill="#2d3142" font-size="12" font-weight="600">Owing</text><text x="159" y="506" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">0.20 € a day overdue</text></g>
+        <g><rect x="314" y="448" width="150" height="72" rx="8" fill="#eb6c36" fill-opacity="0.08" stroke="#eb6c36"/><rect x="324" y="458" width="28" height="12" rx="2" fill="none" stroke="#eb6c36" stroke-opacity="0.55"/><text x="338" y="467" fill="#eb6c36" font-size="7" font-family="'Geist Mono',monospace">USE</text><text x="389" y="491" fill="#2d3142" font-size="12" font-weight="600">Blocking the card</text><text x="389" y="506" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">over 20 €, any card state</text></g>
+        <g><rect x="774" y="448" width="150" height="72" rx="8" fill="#2d3142" fill-opacity="0.04" stroke="#4f5d75"/><circle cx="798" cy="472" r="7" fill="none" stroke="#4f5d75"/><circle cx="798" cy="472" r="4" fill="#4f5d75"/><text x="857" y="491" fill="#2d3142" font-size="12" font-weight="600">Settled</text><text x="857" y="506" fill="#4f5d75" font-size="8" font-family="'Geist Mono',monospace">even after closing</text></g>
+      </g>
+
+      <!-- Legend strip. -->
+      <g font-family="'Geist Mono',monospace" font-size="7" letter-spacing="0.12em" fill="#4f5d75">
+        <text x="40" y="576">EACH ARROW: THE MOVE · WHO MAKES IT</text>
+        <rect x="300" y="568" width="22" height="12" rx="2" fill="#f5f5f5" stroke="#4f5d75" stroke-dasharray="5,4"/><text x="330" y="577">SET ASIDE</text>
+        <rect x="420" y="568" width="22" height="12" rx="2" fill="#2d3142" fill-opacity="0.04" stroke="#4f5d75"/><text x="450" y="577">ENDING</text>
+        <rect x="520" y="568" width="22" height="12" rx="2" fill="#eb6c36" fill-opacity="0.08" stroke="#eb6c36"/><text x="550" y="577">WHY IT IS A PART: IT HOLDS WHILE THE CARD IS FROZEN</text>
+        <text x="40" y="596">FULL MODEL IN EXAMPLES/LIBRARY · LEFT OUT HERE: DECLINE, REPORT LOST, RENEWAL OFFER, RENEW</text>
+      </g>
+    </svg>

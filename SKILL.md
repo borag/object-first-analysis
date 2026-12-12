@@ -111,7 +111,9 @@ Readers navigate **products and objects**, never the model's layers.
 - **One word per concept** everywhere. Do not reuse today's menu labels for the model's parts; if the
   product calls its tab "Transactions", do not call actions "transactions" too.
 
-Diagrams, all from the model: state machine per object or per type (`diagrams.py states model.json
+Diagrams, all from the model (for presentation-quality figures, when the diagram-design skill is available,
+redraw this Mermaid with its Mermaid import; use its lifecycle phase map for an object with parts and its
+swimlane for a move's flow): state machine per object or per type (`diagrams.py states model.json
 [type]`), class diagram of objects and parts (`diagrams.py classes models/`), who-may-do-what
 (`diagrams.py cta model.json`).
 
