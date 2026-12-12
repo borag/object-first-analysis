@@ -66,6 +66,10 @@ example: `examples/library/`.
    changes attributes keeps its state and lists them in `changes`.
    For each service a move calls today, mark every answer an **outcome or a refusal**, and say where each
    refusal ends: a screen or a message. A refusal with nowhere to go is the most common real gap.
+   An action with no flow of its own often still has a place: a button on a screen of another flow (add to
+   favourites on the search results). Search the screens' buttons and labels for the action's words; record the
+   screen found as its `today` and show it to the organisation as a **proposed place to confirm**. Ask "where is
+   it?" only when no screen has it.
 8. **Write examples for every move, from the sources, not from the model**: given this state and these
    answers, this role moves and the object ends there (a refusal ends where it began). Checks of form catch
    a badly made model; only examples catch a wrong one, such as two cases swapped.
@@ -75,7 +79,15 @@ example: `examples/library/`.
     from facts, saying which moves it `blocks`. Nothing downstream is built on a blocked move.
 11. **Views**: where each object appears: a card in lists, its own page, hub sections (`for-you`,
     `in-progress`, `mine`, `discover`), notifications from others' moves.
-12. **Check until clean**: run `python3 scripts/check_model.py --json models/`. Each problem names a stable
+12. **Close today with a sign-off.** What the organisation approves is not the model: it is one list per
+    product of **its own product catalogue**, every action that exists today (`as-is` and `addition`) with where it
+    happens. Each row is answered *right* or *wrong* (saying what is wrong); each list ends with *is anything
+    missing?*, the only question that finds what no source mentioned. Today is closed when every row and every list
+    is answered. The catalogue decides the list an action is on: when the model's type puts it under another
+    product, the type is wrong. List it where the catalogue says and fix the type; never leave it off. Group the
+    lists the way the organisation's own menus do, in its words, and fold the moves time and the system make into
+    one line per list. States, services, rules and diagrams are the analysts' material: nobody signs them.
+13. **Check until clean**: run `python3 scripts/check_model.py --json models/`. Each problem names a stable
     `rule` and the JSON `path` it is about: fix exactly there and run again until there are no errors. Read
     every warning: each is a missing move, a missing message, a refusal with nowhere to go, or a question.
     Then draw: `python3 scripts/diagrams.py states model.json [type] [--of part]`, `classes models/`,
@@ -135,3 +147,6 @@ swimlane for a move's flow): state machine per object or per type (`diagrams.py 
 | `none` in the checklist for what nobody knows | A question; `none` only when you looked and found nothing |
 | Ids made from names or numbers (`Card 4000 1234`) | Lowercase, digits, hyphens; never a number long enough to be personal |
 | One source's word chosen where two disagree | A contradiction citing both, and a question |
+| The organisation asked to approve the model (states, diagrams, every question) | One list per catalogue product of today's actions: right or wrong per row, *anything missing?* per list |
+| An action left off every list because its type and the catalogue disagree | The catalogue decides the list; fix the type |
+| An action with no flow of its own asked about, or left out | Search other flows' screens for its button; propose that place for the organisation to confirm |
