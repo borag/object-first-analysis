@@ -113,6 +113,10 @@ Every object answers all nine. Each is a known way a simple life breaks.
 
 Readers navigate **products and objects**, never the model's layers.
 
+Use patterns readers already know, one per question (a story map per product, a service blueprint per move,
+a profile per holder, a catalog page with a lineage graph for analysts), overview first and details on demand:
+[references/presenting.md](references/presenting.md), with its sources.
+
 - **By product**: product (a type) → its life (only its states and moves) → what can be done now.
 - **One page per action** holds every layer as a tab: the screens to step through, the scenario, the flow
   in lanes (user · app · services · staff, BPMN-style), the state change highlighted on the object's state
